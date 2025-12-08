@@ -12,10 +12,10 @@
   }
 
   .sidebar-container {
-    -webkit-transition: width .28s;
-    transition: width 0.28s;
+    -webkit-transition: width .28s, box-shadow .28s;
+    transition: width .28s, box-shadow .28s;
     width: $base-sidebar-width !important;
-    background: linear-gradient(180deg, $base-menu-background 0%, lighten($base-menu-background, 5%) 100%);
+    background: #fff;
     height: 100%;
     position: fixed;
     font-size: 0px;
@@ -24,7 +24,7 @@
     left: 0;
     z-index: 1001;
     overflow: hidden;
-    box-shadow: 2px 0 6px rgba(0,0,0,.15);
+    box-shadow: 2px 0 6px rgba(0,0,0,.08);
 
     // reset element-ui css
     .horizontal-collapse-transition {
@@ -76,7 +76,9 @@
       overflow: hidden !important;
       text-overflow: ellipsis !important;
       white-space: nowrap !important;
-      margin: 4px 0;
+      margin: 2px 8px;
+      border-radius: 6px;
+      transition: all .28s;
     }
 
     .el-menu-item .el-menu-tooltip__trigger {
@@ -86,18 +88,23 @@
     // menu hover
     .sub-menu-title-noDropdown,
     .el-sub-menu__title {
+      margin: 2px 8px;
+      border-radius: 6px;
+      transition: all .28s;
+      
       &:hover {
-        background-color: $base-sub-menu-hover !important;
+        background-color: #f5f7fa !important;
         .svg-icon {
-          color: #fff;
+          color: $--color-primary;
         }
       }
     }
 
     & .theme-dark .is-active > .el-sub-menu__title {
       color: $base-menu-color-active !important;
-      background-color: $base-sub-menu-hover !important;
-      border-right: 3px solid $--color-primary;
+      background-color: #f0f5ff !important;
+      border-left: 3px solid $--color-primary;
+      font-weight: 500;
     }
 
     & .nest-menu .el-sub-menu>.el-sub-menu__title,
@@ -105,23 +112,29 @@
       min-width: $base-sidebar-width !important;
 
       &:hover {
-        background-color: $base-sub-menu-hover !important;
+        background-color: #f5f7fa !important;
       }
     }
 
     & .theme-dark .nest-menu .el-sub-menu>.el-sub-menu__title,
     & .theme-dark .el-sub-menu .el-menu-item {
-      background-color: $base-sub-menu-background !important;
+      background-color: #fff !important;
+      margin: 2px 16px;
+      border-radius: 6px;
+      transition: all .28s;
 
       &:hover {
-        background-color: $base-sub-menu-hover !important;
-        color: #fff !important;
+        background-color: #f5f7fa !important;
+        color: $base-menu-color-active !important;
+        transform: translateX(2px);
       }
       
       &.is-active {
-        background-color: $base-sub-menu-hover !important;
-        color: #fff !important;
+        background-color: #f0f5ff !important;
+        color: $base-menu-color-active !important;
         position: relative;
+        font-weight: 500;
+        transform: translateX(2px);
         
         &::before {
           content: '';

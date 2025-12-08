@@ -71,18 +71,20 @@ onBeforeUnmount(()=>{
 })
 
 function initChart() {
-  chart.value = echarts.init(stationBar.value, 'lightTheme')
+  chart.value = echarts.init(stationBar.value)
   chart.value.setOption({
     tooltip: {
       trigger: 'axis',
       axisPointer: { // 坐标轴指示器，坐标轴触发有效
         type: 'shadow' // 默认为直线，可选为：'line' | 'shadow'
       },
-      // backgroundColor: 'rgba(28, 37, 80, 0.9)',
-      // borderColor: '#2969e8',
-      // textStyle: {
-      //   color: '#fff'
-      // }
+      backgroundColor: '#fff',
+      borderColor: '#ebeef5',
+      borderWidth: 1,
+      textStyle: {
+        color: '#303133'
+      },
+      padding: [8, 12]
     },
     grid: {
       top: '15%',
@@ -91,71 +93,70 @@ function initChart() {
       bottom: '2%',
       containLabel: true
     },
-    // dataZoom: {
-    //   show: true,
-    //   type: 'inside'
-    // },
     xAxis: [{
       name: props.xName,
       type: 'category',
       data: props.chartData.xData,
-      // axisTick: {
-      //   alignWithLabel: true
-      // },
-      // nameTextStyle: {
-      //   color: '#fff'
-      // },
-      // splitLine: {
-      //   lineStyle: {
-      //     color: '#1d3666'
-      //   }
-      // },
-      // axisLabel: {
-      //   color: '#fff'
-      // },
-      // axisLine: {
-      //   lineStyle: {
-      //     color: this.barColor[0]
-      //   }
-      // }
+      axisLabel: {
+        color: '#606266'
+      },
+      axisLine: {
+        lineStyle: {
+          color: '#ebeef5'
+        }
+      },
+      splitLine: {
+        show: true,
+        lineStyle: {
+          color: '#f5f7fa',
+          type: 'dashed'
+        }
+      }
     }],
     yAxis: [{
-      // type: 'value',
-      // name: 'kmh',
-      // axisTick: {
-      //   show: true
-      // }
       type: 'value',
       name: props.setting.yName,
       position: 'left',
       alignTicks: true,
-      // nameTextStyle: {
-      //   color: '#fff'
-      // },
-      // splitLine: {
-      //   lineStyle: {
-      //     color: '#1d3666'
-      //   }
-      // },
-      // axisLabel: {
-      //   color: '#fff'
-      // }
+      axisLabel: {
+        color: '#606266'
+      },
+      axisLine: {
+        lineStyle: {
+          color: '#ebeef5'
+        }
+      },
+      splitLine: {
+        show: true,
+        lineStyle: {
+          color: '#f5f7fa',
+          type: 'dashed'
+        }
+      }
     }],
     series: [{
       name: props.setting.seriesName,
       type: 'bar',
       stack: 'vistors',
-      barWidth: '50%',
+      barWidth: '60%',
       data: props.chartData.yData,
       animationDuration,
       itemStyle: {
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 1, color: props.barColor[0] },
-          { offset: 0, color: props.barColor[1] },
-        ])
+          { offset: 1, color: props.barColor[0] || '#66b1ff' },
+          { offset: 0, color: props.barColor[1] || '#409eff' },
+        ]),
+        borderRadius: [4, 4, 0, 0]
       },
       markLine: {
-        data: [{ type: 'average', name: 'Avg' }]
+        data: [{ type: 'average', name: '平均值' }],
+        lineStyle: {
+          color: '#909399',
+          type: 'dashed'
+        },
+        label: {
+          color: '#909399'
+        }
       }
     }]
   })

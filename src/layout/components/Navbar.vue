@@ -82,32 +82,42 @@ function setLayout() {
 
 <style lang='scss' scoped>
 .navbar {
-  height: 50px;
+  height: 60px;
   overflow: hidden;
   position: relative;
-  background: #fff; // 纯白背景
-  box-shadow: 0 1px 4px rgba(0,21,41,.08); // 底部阴影
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,21,41,.08);
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  transition: all .28s;
 
   .hamburger-container {
-    line-height: 46px;
+    line-height: 60px;
     height: 100%;
     float: left;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: all 0.3s;
     -webkit-tap-highlight-color: transparent;
+    padding: 0 12px;
+    margin-right: 12px;
+    border-radius: 6px;
 
     &:hover {
-      background: rgba(0, 0, 0, 0.025);
+      background: rgba(24, 144, 255, 0.06);
+      color: #1890ff;
     }
   }
 
   .breadcrumb-container {
     float: left;
+    line-height: 60px;
   }
 
   .topmenu-container {
     position: absolute;
-    left: 50px;
+    left: 60px;
   }
 
   .errLog-container {
@@ -116,53 +126,68 @@ function setLayout() {
   }
 
   .right-menu {
-    float: right;
+    margin-left: auto;
     height: 100%;
-    line-height: 50px;
+    line-height: 60px;
     display: flex;
+    align-items: center;
 
     &:focus {
       outline: none;
     }
 
     .right-menu-item {
-      display: inline-block;
-      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
       height: 100%;
       font-size: 18px;
-      color: #5a5e66;
+      color: #595959;
       vertical-align: text-bottom;
+      transition: all 0.3s;
 
       &.hover-effect {
         cursor: pointer;
-        transition: background 0.3s;
-
+        
         &:hover {
-          background: rgba(0, 0, 0, 0.025);
+          background: rgba(24, 144, 255, 0.06);
+          color: #1890ff;
         }
       }
     }
 
     .avatar-container {
-      margin-right: 40px;
+      margin-left: 8px;
 
       .avatar-wrapper {
-        margin-top: 5px;
         position: relative;
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        height: 40px;
+        border-radius: 20px;
+        transition: all 0.3s;
+        cursor: pointer;
+        
+        &:hover {
+          background: rgba(24, 144, 255, 0.06);
+        }
 
         .user-avatar {
           cursor: pointer;
-          width: 40px;
-          height: 40px;
-          border-radius: 10px;
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          border: 2px solid #fff;
+          box-shadow: 0 2px 8px rgba(0,0,0,.15);
         }
 
         i {
           cursor: pointer;
-          position: absolute;
-          right: -20px;
-          top: 25px;
+          margin-left: 8px;
           font-size: 12px;
+          color: #909399;
         }
       }
     }

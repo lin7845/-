@@ -67,7 +67,7 @@ watch(()=>props.pieData, (value) => {
 })
 
 function initChart() {
-  chart.value = echarts.init(stationPieRef.value, 'lightTheme')
+  chart.value = echarts.init(stationPieRef.value)
 
   // 计算总值
   let total = 0
@@ -76,38 +76,60 @@ function initChart() {
   })
   totalCount.value = total
 
+  // 定义默认颜色方案
+  const defaultColors = [
+    '#409eff', '#67c23a', '#e6a23c', '#f56c6c', 
+    '#909399', '#5369f8', '#722ed1', '#fa8c16'
+  ]
+
+  // 为数据项分配颜色
+  const pieDataWithColors = props.pieData.map((item, index) => ({
+    ...item,
+    itemStyle: {
+      color: item.itemStyle?.color || defaultColors[index % defaultColors.length]
+    }
+  }))
+
   chart.value.setOption({
     tooltip: {
       trigger: 'item',
       appendToBody: true,
       formatter: (params) => {
         return params.seriesName + '<br/>' + params.marker + params.data.name + '： <strong>' + params.data.value + '</strong> ' + props.unit
-      }
+      },
+      backgroundColor: '#fff',
+      borderColor: '#ebeef5',
+      borderWidth: 1,
+      textStyle: {
+        color: '#303133'
+      },
+      padding: [8, 12]
     },
     legend: {
       bottom: '0%',
-      // top: '80%',
       formatter: (param) => {
         let item = props.pieData.find(c => c.name === param)
         if(!item) return ''
         let rate = !totalCount.value ? 0 : item.value / totalCount.value * 100
         return `{name|${param}}    占比： {percent|${rate.toFixed(1)}%}`
       },
-      itemWidth: 14,
-      itemGap: 15,
+      itemWidth: 12,
+      itemGap: 12,
       textStyle: {
+        color: '#606266',
+        fontSize: 12,
         rich: {
           name: {
-            // color: '#9da0a2',
-            width: 30
+            color: '#606266',
+            width: 50
           },
           count: {
-            // color: '#fff',
-            width: 70
+            color: '#303133',
+            width: 50
           },
           percent: {
-            // color: '#fff',
-            width: 40
+            color: '#303133',
+            width: 50
           }
         },
       }
@@ -116,18 +138,24 @@ function initChart() {
       {
         name: '分项占比',
         type: 'pie',
-        radius: ['35%', '50%'],
-        center: ['50%', '38%'],
-        data:props.pieData,
+        radius: ['40%', '60%'],
+        center: ['50%', '40%'],
+        data: pieDataWithColors,
         animationDuration: 1500,
         label: {
-          // show: false,
-          // formatter: '{b}:{d}%'
+          show: false
         },
         emphasis: {
           label: {
+            show: true,
             fontWeight: 'bold',
-            fontSize: 12
+            fontSize: 14,
+            formatter: '{b}: {d}%'
+          },
+          itemStyle: {
+            shadowBlur: 10,
+            shadowOffsetX: 0,
+            shadowColor: 'rgba(0, 0, 0, 0.2)'
           }
         }
       }

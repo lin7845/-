@@ -62,7 +62,7 @@ function setLayout() {
 }
 </script>
 
-<style lang="scss" scoped>
+<style lang='scss' scoped>
   @import "@/assets/styles/mixin.scss";
   @import "@/assets/styles/variables.module.scss";
 
@@ -79,13 +79,13 @@ function setLayout() {
 }
 
 .drawer-bg {
-  background: #000;
-  opacity: 0.3;
+  background: rgba(0, 0, 0, 0.3);
   width: 100%;
   top: 0;
   height: 100%;
   position: absolute;
   z-index: 999;
+  backdrop-filter: blur(2px);
 }
 
 .fixed-header {
@@ -94,7 +94,8 @@ function setLayout() {
   right: 0;
   z-index: 9;
   width: calc(100% - #{$base-sidebar-width});
-  transition: width 0.28s;
+  transition: all 0.28s;
+  box-shadow: 0 2px 8px rgba(0,21,41,.08);
 }
 
 .hideSidebar .fixed-header {

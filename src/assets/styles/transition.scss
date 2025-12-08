@@ -1,9 +1,9 @@
 // global transition css
 
-/* fade */
+/* 基础过渡效果 */
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.28s;
+  transition: opacity 0.28s ease;
 }
 
 .fade-enter,
@@ -11,11 +11,11 @@
   opacity: 0;
 }
 
-/* fade-transform */
+/* 淡入淡出 + 平移效果 */
 .fade-transform--move,
 .fade-transform-leave-active,
 .fade-transform-enter-active {
-  transition: all .5s;
+  transition: all 0.3s cubic-bezier(0.55, 0, 0.1, 1);
 }
 
 .fade-transform-enter {
@@ -28,10 +28,38 @@
   transform: translateX(30px);
 }
 
-/* breadcrumb transition */
+/* 淡入淡出 + 缩放效果 */
+.fade-scale-enter-active,
+.fade-scale-leave-active {
+  transition: all 0.3s cubic-bezier(0.55, 0, 0.1, 1);
+}
+
+.fade-scale-enter,
+.fade-scale-leave-active {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+/* 淡入淡出 + 顶部滑入效果 */
+.fade-slide-down-enter-active,
+.fade-slide-down-leave-active {
+  transition: all 0.3s cubic-bezier(0.55, 0, 0.1, 1);
+}
+
+.fade-slide-down-enter {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.fade-slide-down-leave-active {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* 面包屑过渡效果 */
 .breadcrumb-enter-active,
 .breadcrumb-leave-active {
-  transition: all .5s;
+  transition: all 0.3s cubic-bezier(0.55, 0, 0.1, 1);
 }
 
 .breadcrumb-enter,
@@ -41,9 +69,86 @@
 }
 
 .breadcrumb-move {
-  transition: all .5s;
+  transition: all 0.3s cubic-bezier(0.55, 0, 0.1, 1);
 }
 
 .breadcrumb-leave-active {
   position: absolute;
+}
+
+/* 侧边栏过渡效果 */
+.slide-left-enter-active,
+.slide-left-leave-active {
+  transition: all 0.3s cubic-bezier(0.55, 0, 0.1, 1);
+}
+
+.slide-left-enter {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.slide-left-leave-active {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: all 0.3s cubic-bezier(0.55, 0, 0.1, 1);
+}
+
+.slide-right-enter {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.slide-right-leave-active {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+/* 组件交互动画 */
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+.transition-color {
+  transition: color 0.3s ease;
+}
+
+.transition-bg {
+  transition: background-color 0.3s ease;
+}
+
+.transition-border {
+  transition: border-color 0.3s ease;
+}
+
+.transition-shadow {
+  transition: box-shadow 0.3s ease;
+}
+
+.transition-transform {
+  transition: transform 0.3s ease;
+}
+
+/* 延迟动画 */
+.delay-100 {
+  transition-delay: 100ms;
+}
+
+.delay-200 {
+  transition-delay: 200ms;
+}
+
+.delay-300 {
+  transition-delay: 300ms;
+}
+
+.delay-400 {
+  transition-delay: 400ms;
+}
+
+.delay-500 {
+  transition-delay: 500ms;
 }

@@ -90,6 +90,21 @@ function setOptions() {
       boundaryGap: false,
       axisTick: {
         show: false
+      },
+      axisLabel: {
+        color: '#606266'
+      },
+      axisLine: {
+        lineStyle: {
+          color: '#ebeef5'
+        }
+      },
+      splitLine: {
+        show: true,
+        lineStyle: {
+          color: '#f5f7fa',
+          type: 'dashed'
+        }
       }
     },
     grid: {
@@ -102,39 +117,64 @@ function setOptions() {
     tooltip: {
       trigger: 'axis',
       axisPointer: {
-        type: 'cross'
+        type: 'cross',
+        lineStyle: {
+          color: '#909399'
+        }
       },
-      padding: [5, 10]
+      padding: [8, 12],
+      backgroundColor: '#fff',
+      borderColor: '#ebeef5',
+      borderWidth: 1,
+      textStyle: {
+        color: '#303133'
+      }
     },
     dataZoom: {
       show: true,
-      type: 'inside'
+      type: 'inside',
+      start: 0,
+      end: 100
     },
     yAxis: {
       name: props.yName,
       axisTick: {
         show: false
+      },
+      axisLabel: {
+        color: '#606266'
+      },
+      axisLine: {
+        lineStyle: {
+          color: '#ebeef5'
+        }
+      },
+      splitLine: {
+        show: true,
+        lineStyle: {
+          color: '#f5f7fa',
+          type: 'dashed'
+        }
       }
     },
     series: [{
       name: props.seriesName,
       itemStyle: {
-        color: props.itemColor,
+        color: props.itemColor || '#409eff',
       },
       lineStyle: {
-        // color: '#FF005A',
-        width: 4
+        width: 3
       },
       areaStyle: {
-        opacity: 0.6,
+        opacity: 0.3,
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
           {
             offset: 0,
-            color: props.itemColor
+            color: props.itemColor || '#409eff'
           },
           {
             offset: 1,
-            color: 'rgba(255, 255, 255, .255)'
+            color: 'rgba(64, 158, 255, 0.1)'
           }
         ])
       },

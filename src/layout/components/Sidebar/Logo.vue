@@ -25,7 +25,7 @@ defineProps({
   }
 })
 
-const title = ref('食品库存管理系统');
+const title = ref('餐饮食材库存预警系统');
 const settingsStore = useSettingsStore();
 const sideTheme = computed(() => settingsStore.sideTheme);
 </script>

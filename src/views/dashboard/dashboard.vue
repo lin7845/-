@@ -727,10 +727,10 @@ onBeforeUnmount(() => {
 .board-container {
   width: 100%;
   height: 100vh;
-  background-image: url("../../assets/images/board-bg.png");
-  background-size: 100% 100%;
-  color: #fff;
+  background-color: #f5f7fa;
+  color: #303133;
   position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .back-btn {
@@ -738,16 +738,22 @@ onBeforeUnmount(() => {
   left: 2.5%;
   top: 5%;
   height: 3%;
-  color: #00d0ff;
-  font-size: 17px;
+  color: #409eff;
+  font-size: 16px;
   display: flex;
   align-items: center;
   cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  color: #66b1ff;
 }
 
 .back-btn img {
   height: 100%;
   margin-right: 6px;
+  filter: grayscale(100%) brightness(0.5);
 }
 
 .fullscreen-img {
@@ -756,24 +762,23 @@ onBeforeUnmount(() => {
   top: 5%;
   height: 3%;
   cursor: pointer;
+  filter: grayscale(100%) brightness(0.5);
 }
 
 .time-stamp {
   position: absolute;
   right: 2.5%;
   top: 5%;
-  color: #00d1ff;
-  font-size: 20px;
+  color: #606266;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .board-title {
-  background-image: linear-gradient(to top, #2571e9, #00e7ff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  font-size: 40px;
-  font-weight: bold;
-  letter-spacing: 8px;
+  color: #202225;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 4px;
   height: 9%;
   display: flex;
   align-items: center;
@@ -784,11 +789,14 @@ onBeforeUnmount(() => {
   height: 86%;
   width: 95%;
   margin: 6px auto 0;
+  display: flex;
 }
 
 .content-left {
   width: calc(25% - 12px);
   margin-right: 12px;
+  display: flex;
+  flex-direction: column;
 }
 
 .content-overview,
@@ -798,38 +806,47 @@ onBeforeUnmount(() => {
 .content-trend,
 .content-carbon,
 .content-chart {
-  background-image: url("../../assets/images/box-bg1.png");
-  background-size: 100% 100%;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+  border: 1px solid #ebeef5;
 }
 
 .content-overview {
   height: 20%;
   margin-bottom: 12px;
   padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
 }
 
 .box-title {
-  height: 20px;
-  margin-left: 12px;
+  height: 28px;
+  margin-left: 4px;
   display: flex;
   align-items: center;
-  color: #01d1ff;
+  color: #303133;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .box-title::before {
   content: " ";
-  width: 6px;
-  height: 100%;
-  border-radius: 10px;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
   display: inline-block;
-  margin-right: 6px;
-  background: linear-gradient(to bottom, #00d1ff, #2869e8);
+  margin-right: 8px;
+  background-color: #409eff;
 }
 
 .box-content {
-  height: calc(100% - 20px);
+  flex: 1;
   overflow: hidden;
-  padding: 20px 10px;
+  padding: 16px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
 }
 
 .overview-object,
@@ -841,76 +858,105 @@ onBeforeUnmount(() => {
 }
 
 .object-count {
-  color: #1be5e7;
-  font-size: 35px;
-  font-weight: bold;
-  margin-bottom: 6px;
+  color: #409eff;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  line-height: 1.2;
 }
 
 .object-name {
-  font-size: 12px;
+  font-size: 13px;
+  color: #606266;
 }
 
 .content-status {
   height: calc(40% - 12px);
   margin-bottom: 12px;
-  padding: 20px 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
 }
 
 .content-alarm {
   height: calc(40% - 12px);
-  padding: 16px 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
 }
 
 .content-middle {
   width: 50%;
   margin-right: 12px;
+  display: flex;
+  flex-direction: column;
 }
 
 .content-map {
   height: 65%;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+  border: 1px solid #ebeef5;
+  margin-bottom: 12px;
+  overflow: hidden;
 }
 
 .content-chart {
   height: calc(35% - 12px);
-  padding: 18px 30px;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
 }
 
 .content-right {
   width: calc(25% - 12px);
+  display: flex;
+  flex-direction: column;
 }
 
 .content-statistics {
   height: 20%;
   padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
 }
 
 .content-trend {
   height: calc(40% - 12px);
-  padding: 18px 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
 }
 
 .content-carbon {
   height: calc(40% - 12px);
-  padding: 18px 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
 }
 
 .statistics-item {
   width: calc(33% - 8px);
   align-items: center;
-  font-size: 12px;
+  font-size: 13px;
+  text-align: center;
 }
 
 .item-count {
   text-align: center;
-  font-size: 28px;
-  font-weight: bold;
-  color: #1be5e7;
-  margin: 6px 0 6px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #409eff;
+  margin: 4px 0;
+  line-height: 1.2;
 }
 
 .trend-tabs {
   height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 </style>
 <style>
@@ -920,30 +966,34 @@ onBeforeUnmount(() => {
 }
 
 .trend-tabs .el-tabs__item {
-  color: #fff;
+  color: #606266;
 }
 
 .trend-tabs .el-tabs__item:hover,
 .trend-tabs .el-tabs__item.is-active {
-  color: #00d0fe;
+  color: #409eff;
 }
 
 .trend-tabs .el-tabs__active-bar {
-  background-color: #00d0fe;
+  background-color: #409eff;
 }
 
 .trend-tabs .el-tabs__nav-wrap::after {
-  background-color: #1d3666;
+  background-color: #ebeef5;
 }
 
 .trend-tabs .el-tabs__content {
-  height: calc(100% - 55px);
+  height: calc(100% - 40px);
+  flex: 1;
+  overflow: hidden;
 }
 
 /* 地图信息窗口样式修改 */
 #boardMap .BMap_bubble_pop {
-  background-color: rgba(28, 37, 80, 0.8) !important;
-  border: 1px solid #186dbf !important;
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid #ebeef5 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1) !important;
 }
 
 #boardMap .BMap_bubble_pop img {
@@ -952,6 +1002,22 @@ onBeforeUnmount(() => {
 
 #boardMap .BMap_bubble_pop .BMap_bubble_top .BMap_bubble_title,
 #boardMap .BMap_bubble_pop .BMap_bubble_center .BMap_bubble_content {
-  color: #fff !important;
+  color: #303133 !important;
+}
+
+/* 表格样式优化 */
+.el-table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.el-table__header-wrapper th {
+  background-color: #fafafa !important;
+  color: #303133 !important;
+  font-weight: 500 !important;
+}
+
+.el-table__body-wrapper td {
+  color: #606266 !important;
 }
 </style>
