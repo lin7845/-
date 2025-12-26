@@ -242,66 +242,104 @@ function handleScroll() {
 </script>
 
 <style lang='scss' scoped>
+@import "@/assets/styles/variables.module.scss";
+
 .tags-view-container {
-  height: 34px;
+  height: 40px;
   width: 100%;
-  background: #F8F9FD;
-  border-bottom: 1px solid #d8dce5;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+  position: relative;
+  z-index: 9;
+  
   .tags-view-wrapper {
     .tags-view-item {
       display: inline-block;
       position: relative;
       cursor: pointer;
-      height: 26px;
-      line-height: 26px;
-      border: 1px solid #d8dce5;
-      color: #495060;
+      height: 32px;
+      line-height: 32px;
+      border: 1px solid #f0f0f0;
+      color: rgba(0, 0, 0, 0.65);
       background: #fff;
-      padding: 0 8px;
-      font-size: 12px;
-      margin-left: 5px;
+      padding: 0 16px;
+      font-size: 14px;
+      margin-left: 8px;
       margin-top: 4px;
+      border-radius: 2px;
+      transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+      user-select: none;
+      
       &:first-of-type {
-        margin-left: 15px;
+        margin-left: 16px;
       }
+      
       &:last-of-type {
-        margin-right: 15px;
+        margin-right: 16px;
       }
+      
+      &:hover {
+        color: $primary-color;
+        border-color: $primary-color;
+        box-shadow: 0 2px 8px rgba(24, 144, 255, 0.15);
+      }
+      
       &.active {
-        background-color: #42b983;
+        background-color: $primary-color;
         color: #fff;
-        border-color: #42b983;
+        border-color: $primary-color;
+        box-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
+        
         &::before {
-          content: "";
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          width: 3px;
           background: #fff;
-          display: inline-block;
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          position: relative;
-          margin-right: 5px;
+          border-radius: 2px 0 0 2px;
         }
       }
     }
   }
+  
   .contextmenu {
     margin: 0;
     background: #fff;
     z-index: 3000;
     position: absolute;
     list-style-type: none;
-    padding: 5px 0;
-    border-radius: 4px;
-    font-size: 12px;
+    padding: 4px 0;
+    border-radius: 2px;
+    font-size: 14px;
     font-weight: 400;
-    color: #333;
-    box-shadow: 2px 2px 3px 0 rgba(0, 0, 0, 0.3);
+    color: rgba(0, 0, 0, 0.85);
+    box-shadow: 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f0f0f0;
+    min-width: 120px;
+    
     li {
       margin: 0;
-      padding: 7px 16px;
+      padding: 8px 16px;
       cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      
       &:hover {
-        background: #eee;
+        background: rgba(24, 144, 255, 0.06);
+        color: $primary-color;
+      }
+      
+      &:first-child {
+        border-radius: 2px 2px 0 0;
+      }
+      
+      &:last-child {
+        border-radius: 0 0 2px 2px;
       }
     }
   }
@@ -320,13 +358,16 @@ function handleScroll() {
       text-align: center;
       transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
       transform-origin: 100% 50%;
+      margin-left: 8px;
+      
       &:before {
         transform: scale(0.6);
         display: inline-block;
         vertical-align: -3px;
       }
+      
       &:hover {
-        background-color: #b4bccc;
+        background-color: rgba(0, 0, 0, 0.25);
         color: #fff;
         width: 12px !important;
         height: 12px !important;

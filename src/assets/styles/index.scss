@@ -5,6 +5,15 @@
 @import './sidebar.scss';
 @import './btn.scss';
 @import './ruoyi.scss';
+@import './modern-theme.scss';
+@import './modern-animations.scss';
+@import './modern-components.scss';
+
+// ==================== 全局基础样式 ====================
+html {
+  height: 100%;
+  box-sizing: border-box;
+}
 
 body {
   height: 100%;
@@ -14,18 +23,13 @@ body {
   text-rendering: optimizeLegibility;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   font-size: 14px;
-  line-height: 1.6;
-  color: #303133;
-  background-color: #f5f7fa;
+  line-height: 1.5715;
+  color: rgba(0, 0, 0, 0.85);
+  background-color: #f0f2f5;
 }
 
 label {
-  font-weight: 700;
-}
-
-html {
-  height: 100%;
-  box-sizing: border-box;
+  font-weight: 500;
 }
 
 #app {
@@ -38,6 +42,29 @@ html {
   box-sizing: inherit;
 }
 
+// ==================== 布局容器样式 ====================
+.app-container {
+  padding: 24px;
+  background: #f0f2f5;
+  min-height: calc(100vh - 64px);
+}
+
+.components-container {
+  margin: 30px 50px;
+  position: relative;
+  padding: 24px;
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: $shadow-1;
+}
+
+.pagination-container {
+  margin-top: 24px;
+  padding: 16px 0;
+  text-align: right;
+}
+
+// ==================== 工具类 ====================
 .no-padding {
   padding: 0px !important;
 }
@@ -46,30 +73,34 @@ html {
   padding: 4px 0;
 }
 
-a:focus,
-a:active {
-  outline: none;
-}
+// 间距工具类
+.mt-0 { margin-top: 0 !important; }
+.mt-8 { margin-top: 8px !important; }
+.mt-16 { margin-top: 16px !important; }
+.mt-24 { margin-top: 24px !important; }
+.mt-32 { margin-top: 32px !important; }
 
-a,
-a:focus,
-a:hover {
-  cursor: pointer;
-  color: inherit;
-  text-decoration: none;
-}
+.mb-0 { margin-bottom: 0 !important; }
+.mb-8 { margin-bottom: 8px !important; }
+.mb-16 { margin-bottom: 16px !important; }
+.mb-24 { margin-bottom: 24px !important; }
+.mb-32 { margin-bottom: 32px !important; }
 
-div:focus {
-  outline: none;
-}
+.ml-0 { margin-left: 0 !important; }
+.ml-8 { margin-left: 8px !important; }
+.ml-16 { margin-left: 16px !important; }
+.ml-24 { margin-left: 24px !important; }
 
-.fr {
-  float: right;
-}
+.mr-0 { margin-right: 0 !important; }
+.mr-8 { margin-right: 8px !important; }
+.mr-16 { margin-right: 16px !important; }
+.mr-24 { margin-right: 24px !important; }
 
-.fl {
-  float: left;
-}
+.p-0 { padding: 0 !important; }
+.p-8 { padding: 8px !important; }
+.p-16 { padding: 16px !important; }
+.p-24 { padding: 24px !important; }
+.p-32 { padding: 32px !important; }
 
 .pr-5 {
   padding-right: 5px;
@@ -79,16 +110,102 @@ div:focus {
   padding-left: 5px;
 }
 
+// 文本工具类
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-primary {
+  color: $primary-color;
+}
+
+.text-secondary {
+  color: $text-color-secondary;
+}
+
+.text-tertiary {
+  color: $text-color-tertiary;
+}
+
+.text-disabled {
+  color: $text-color-disabled;
+}
+
+.text-success {
+  color: #52c41a;
+}
+
+.text-warning {
+  color: #faad14;
+}
+
+.text-error {
+  color: #ff4d4f;
+}
+
+.text-info {
+  color: #1890ff;
+}
+
+// 字体大小工具类
+.font-xs { font-size: 12px; }
+.font-sm { font-size: 13px; }
+.font-base { font-size: 14px; }
+.font-lg { font-size: 16px; }
+.font-xl { font-size: 18px; }
+.font-xxl { font-size: 20px; }
+
+.font-bold { font-weight: 600; }
+.font-normal { font-weight: 400; }
+
+// 显示工具类
 .block {
   display: block;
 }
 
-.pointer {
-  cursor: pointer;
+.inline-block {
+  display: inline-block;
 }
 
-.inlineBlock {
-  display: block;
+.inline {
+  display: inline;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+// 浮动工具类
+.fr {
+  float: right;
+}
+
+.fl {
+  float: left;
 }
 
 .clearfix {
@@ -102,6 +219,41 @@ div:focus {
   }
 }
 
+// 交互工具类
+.pointer {
+  cursor: pointer;
+}
+
+.not-allowed {
+  cursor: not-allowed;
+}
+
+// 链接样式
+a:focus,
+a:active {
+  outline: none;
+}
+
+a,
+a:focus,
+a:hover {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+.link-type,
+.link-type:focus {
+  color: $primary-color;
+  cursor: pointer;
+
+  &:hover {
+    color: $primary-hover;
+  }
+}
+
+// ==================== 组件样式 ====================
+// 侧边栏样式
 aside {
   background: #eef1f6;
   padding: 8px 24px;
@@ -125,24 +277,7 @@ aside {
   }
 }
 
-//main-container全局样式
-.app-container {
-  padding: 20px;
-}
-
-.components-container {
-  margin: 30px 50px;
-  position: relative;
-}
-
-.pagination-container {
-  margin-top: 30px;
-}
-
-.text-center {
-  text-align: center
-}
-
+// 子导航栏
 .sub-navbar {
   height: 50px;
   line-height: 50px;
@@ -167,22 +302,188 @@ aside {
   }
 }
 
-.link-type,
-.link-type:focus {
-  color: #337ab7;
-  cursor: pointer;
-
-  &:hover {
-    color: rgb(32, 160, 255);
-  }
-}
-
+// 筛选容器
 .filter-container {
-  padding-bottom: 10px;
+  padding: 16px 24px;
+  background: #fff;
+  border-radius: 2px;
+  margin-bottom: 16px;
+  box-shadow: $shadow-1;
 
   .filter-item {
     display: inline-block;
     vertical-align: middle;
     margin-bottom: 10px;
+    margin-right: 10px;
+  }
+}
+
+// ==================== 卡片样式 ====================
+.card {
+  background: #fff;
+  border-radius: 2px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: $shadow-1;
+
+  &.no-padding {
+    padding: 0;
+  }
+
+  &.shadow {
+    box-shadow: $shadow-2;
+  }
+}
+
+.card-header {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid $border-color-split;
+  font-size: 16px;
+  font-weight: 600;
+  color: $text-color-primary;
+}
+
+.card-body {
+  flex: 1;
+}
+
+.card-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid $border-color-split;
+}
+
+// ==================== 表格容器样式 ====================
+.table-container {
+  background: #fff;
+  border-radius: 2px;
+  padding: 24px;
+  box-shadow: $shadow-1;
+
+  .table-header {
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .table-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: $text-color-primary;
+  }
+
+  .table-actions {
+    display: flex;
+    gap: 8px;
+  }
+}
+
+// ==================== 表单容器样式 ====================
+.form-container {
+  background: #fff;
+  border-radius: 2px;
+  padding: 24px;
+  box-shadow: $shadow-1;
+
+  .form-header {
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid $border-color-split;
+    font-size: 16px;
+    font-weight: 600;
+    color: $text-color-primary;
+  }
+
+  .form-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid $border-color-split;
+    text-align: right;
+  }
+}
+
+// ==================== 状态标签样式 ====================
+.status-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  border-radius: 2px;
+  line-height: 1.5;
+
+  &.success {
+    background: rgba(82, 196, 26, 0.1);
+    color: #52c41a;
+    border: 1px solid rgba(82, 196, 26, 0.2);
+  }
+
+  &.warning {
+    background: rgba(250, 173, 20, 0.1);
+    color: #faad14;
+    border: 1px solid rgba(250, 173, 20, 0.2);
+  }
+
+  &.error {
+    background: rgba(255, 77, 79, 0.1);
+    color: #ff4d4f;
+    border: 1px solid rgba(255, 77, 79, 0.2);
+  }
+
+  &.info {
+    background: rgba(24, 144, 255, 0.1);
+    color: #1890ff;
+    border: 1px solid rgba(24, 144, 255, 0.2);
+  }
+
+  &.default {
+    background: rgba(0, 0, 0, 0.04);
+    color: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+}
+
+// ==================== 响应式设计 ====================
+@media (max-width: 768px) {
+  .app-container {
+    padding: 16px;
+  }
+
+  .components-container {
+    margin: 16px;
+    padding: 16px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .table-container,
+  .form-container {
+    padding: 16px;
+  }
+
+  .filter-container {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .app-container {
+    padding: 12px;
+  }
+
+  .components-container {
+    margin: 12px;
+    padding: 12px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .table-container,
+  .form-container {
+    padding: 12px;
   }
 }

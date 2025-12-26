@@ -14,8 +14,9 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import variables from '@/assets/styles/variables.module.scss'
-import logo from '@/assets/logo/logo.png'
+import logo from '@/assets/logo/OIP-C.png'
 import useSettingsStore from '@/store/modules/settings'
 
 defineProps({
@@ -79,3 +80,5 @@ const sideTheme = computed(() => settingsStore.sideTheme);
   }
 }
 </style>
+
+

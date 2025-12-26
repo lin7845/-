@@ -100,3 +100,41 @@ function hasTitle(title){
   }
 }
 </script>
+
+<style lang="scss" scoped>
+.menu-title {
+  font-weight: 400;
+}
+
+.el-menu-item,
+.el-sub-menu__title {
+  margin: 0;
+  transition: background-color 0.3s;
+  
+  &:hover {
+    background-color: rgba(24, 144, 255, 0.08) !important;
+    color: #1890ff !important;
+    
+    .menu-title {
+      color: #1890ff;
+    }
+  }
+  
+  &.is-active {
+    background-color: #1890ff !important;
+    color: #ffffff !important;
+    
+    .menu-title {
+      color: #ffffff;
+      font-weight: 500;
+    }
+  }
+}
+
+.nest-menu {
+  .el-menu-item {
+    margin: 0;
+    padding-left: 20px !important;
+  }
+}
+</style>

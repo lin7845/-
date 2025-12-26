@@ -81,38 +81,45 @@ function setLayout() {
 </script>
 
 <style lang='scss' scoped>
+@import "@/assets/styles/variables.module.scss";
+
 .navbar {
-  height: 60px;
+  height: 64px;
   overflow: hidden;
   position: relative;
   background: #fff;
-  box-shadow: 0 2px 8px rgba(0,21,41,.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   border-bottom: 1px solid #f0f0f0;
   display: flex;
   align-items: center;
-  padding: 0 16px;
-  transition: all .28s;
+  padding: 0 24px;
+  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  z-index: 10;
 
   .hamburger-container {
-    line-height: 60px;
+    line-height: 64px;
     height: 100%;
     float: left;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
     -webkit-tap-highlight-color: transparent;
     padding: 0 12px;
-    margin-right: 12px;
-    border-radius: 6px;
+    margin-right: 16px;
+    border-radius: 4px;
 
     &:hover {
-      background: rgba(24, 144, 255, 0.06);
-      color: #1890ff;
+      background: rgba(24, 144, 255, 0.08);
+      color: $primary-color;
+    }
+    
+    &:active {
+      background: rgba(24, 144, 255, 0.12);
     }
   }
 
   .breadcrumb-container {
     float: left;
-    line-height: 60px;
+    line-height: 64px;
   }
 
   .topmenu-container {
@@ -128,7 +135,7 @@ function setLayout() {
   .right-menu {
     margin-left: auto;
     height: 100%;
-    line-height: 60px;
+    line-height: 64px;
     display: flex;
     align-items: center;
 
@@ -142,17 +149,22 @@ function setLayout() {
       justify-content: center;
       padding: 0 12px;
       height: 100%;
-      font-size: 18px;
-      color: #595959;
+      font-size: 16px;
+      color: rgba(0, 0, 0, 0.65);
       vertical-align: text-bottom;
-      transition: all 0.3s;
+      transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+      border-radius: 4px;
 
       &.hover-effect {
         cursor: pointer;
         
         &:hover {
-          background: rgba(24, 144, 255, 0.06);
-          color: #1890ff;
+          background: rgba(24, 144, 255, 0.08);
+          color: $primary-color;
+        }
+        
+        &:active {
+          background: rgba(24, 144, 255, 0.12);
         }
       }
     }
@@ -167,29 +179,76 @@ function setLayout() {
         padding: 0 12px;
         height: 40px;
         border-radius: 20px;
-        transition: all 0.3s;
+        transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
         cursor: pointer;
         
         &:hover {
-          background: rgba(24, 144, 255, 0.06);
+          background: rgba(24, 144, 255, 0.08);
+        }
+        
+        &:active {
+          background: rgba(24, 144, 255, 0.12);
         }
 
         .user-avatar {
           cursor: pointer;
-          width: 36px;
-          height: 36px;
+          width: 32px;
+          height: 32px;
           border-radius: 50%;
           border: 2px solid #fff;
-          box-shadow: 0 2px 8px rgba(0,0,0,.15);
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+          transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+          
+          &:hover {
+            transform: scale(1.05);
+          }
         }
 
         i {
           cursor: pointer;
           margin-left: 8px;
           font-size: 12px;
-          color: #909399;
+          color: rgba(0, 0, 0, 0.45);
+          transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+        
+        &:hover i {
+          color: $primary-color;
         }
       }
+    }
+  }
+}
+</style>
+
+<style lang='scss'>
+// Ant Design Pro 风格下拉菜单样式
+.el-dropdown-menu {
+  border-radius: 2px;
+  box-shadow: 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f0f0f0;
+  padding: 4px 0;
+  
+  .el-dropdown-menu__item {
+    padding: 8px 16px;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.85);
+    line-height: 22px;
+    transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+    
+    &:hover {
+      background: rgba(24, 144, 255, 0.08);
+      color: #1890ff;
+    }
+    
+    &.is-disabled {
+      color: rgba(0, 0, 0, 0.25);
+      cursor: not-allowed;
+    }
+    
+    &.is-divided {
+      margin-top: 4px;
+      border-top: 1px solid #f0f0f0;
     }
   }
 }

@@ -2,13 +2,13 @@
   <div class="app-container">
     <el-card>
       <el-form :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-        <el-form-item label="商品编号" prop="itemCode">
-          <el-input v-model="queryParams.itemCode" placeholder="请输入商品编号" clearable @keyup.enter="handleQuery"/>
+        <el-form-item label="食材编号" prop="itemCode">
+          <el-input v-model="queryParams.itemCode" placeholder="请输入食材编号" clearable @keyup.enter="handleQuery"/>
         </el-form-item>
-        <el-form-item label="商品名称" prop="itemName">
-          <el-input v-model="queryParams.itemName" placeholder="请输入商品名称" clearable @keyup.enter="handleQuery"/>
+        <el-form-item label="食材名称" prop="itemName">
+          <el-input v-model="queryParams.itemName" placeholder="请输入食材名称" clearable @keyup.enter="handleQuery"/>
         </el-form-item>
-        <el-form-item label="商品品牌" prop="itemBrand">
+        <el-form-item label="食材品牌" prop="itemBrand">
           <el-select v-model="queryParams.itemBrand" clearable filterable>
             <el-option
               v-for="item in useWmsStore().itemBrandList"
@@ -28,7 +28,7 @@
       <div style="display: flex;align-items: start">
         <div>
           <div style="display: flex;align-items: center;justify-content: space-between">
-            <span style="font-size: 18px;line-height: 18px">商品分类</span>
+            <span style="font-size: 18px;line-height: 18px">食材分类</span>
             <el-button class="mr10" style="font-size:12px;line-height: 14px" plain
                      @click="handleAddType(false)"
                      type="primary" icon="Plus">新增分类
@@ -67,11 +67,11 @@
         </div>
         <div style="width: 100%;position: relative">
           <div style="display: flex;align-items: start;justify-content: space-between">
-            <span class="mr10" style="font-size: 18px;">商品列表</span>
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" class="mb10">新增商品</el-button>
+            <span class="mr10" style="font-size: 18px;">食材列表</span>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" class="mb10">新增食材</el-button>
           </div>
-          <el-table :data="itemList" @selection-change="handleSelectionChange" :span-method="spanMethod" border empty-text="暂无商品" v-loading="loading" cell-class-name="my-cell">
-            <el-table-column label="商品信息" prop="itemId">
+          <el-table :data="itemList" @selection-change="handleSelectionChange" :span-method="spanMethod" border empty-text="暂无食材" v-loading="loading" cell-class-name="my-cell">
+            <el-table-column label="食材信息" prop="itemId">
               <template #default="{ row }">
                 <div>{{ row.item.itemName + (row.item.itemCode ? ('(' +  row.item.itemCode + ')') : '') }}</div>
                 <div v-if="row.item.itemBrand">{{ row.item.itemBrand ? ('品牌：' + useWmsStore().itemBrandMap.get(row.item.itemBrand)?.brandName) : '' }}</div>
@@ -137,12 +137,12 @@
           <el-form ref="itemFormRef" :model="form" :rules="rules" label-width="108px">
             <el-row :gutter="24">
               <el-col :span="12">
-                <el-form-item label="商品名称" prop="itemName">
+                <el-form-item label="食材名称" prop="itemName">
                   <el-input v-model="form.itemName" placeholder="请输入名称"/>
                 </el-form-item>
               </el-col>
               <el-col :span="10">
-                <el-form-item label="商品分类" prop="itemCategory">
+                <el-form-item label="食材分类" prop="itemCategory">
                   <el-tree-select
                     ref="treeRef"
                     v-model="form.itemCategory"
@@ -163,19 +163,19 @@
             </el-row>
             <el-row :gutter="24">
               <el-col :span="12">
-                <el-form-item label="商品编号" prop="itemCode">
+                <el-form-item label="食材编号" prop="itemCode">
                   <el-input v-model="form.itemCode" placeholder="请输入编号"/>
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="商品单位" prop="unit">
+                <el-form-item label="食材单位" prop="unit">
                   <el-input v-model="form.unit" placeholder="请输入单位类别"/>
                 </el-form-item>
               </el-col>
             </el-row>
             <el-row :gutter="24">
               <el-col :span="12">
-                <el-form-item label="商品品牌" prop="itemBrand">
+                <el-form-item label="食材品牌" prop="itemBrand">
                   <el-select v-model="form.itemBrand" clearable filterable style="width: 100%!important;">
                     <el-option
                       v-for="item in useWmsStore().itemBrandList"

@@ -5,7 +5,7 @@
         <el-form-item class="col4" label="维度 " prop="itemId">
           <el-radio-group v-model="queryType" size="default" @change="handleSortTypeChange">
             <el-radio-button label="warehouse">仓库</el-radio-button>
-            <el-radio-button label="item">商品</el-radio-button>
+            <el-radio-button label="item">食材</el-radio-button>
           </el-radio-group>
         </el-form-item>
         <el-form-item class="col4" label="仓库" prop="warehouseId">
@@ -15,11 +15,11 @@
                        :value="item.id"/>
           </el-select>
         </el-form-item>
-        <el-form-item class="col4" label="商品名称" prop="itemName">
-          <el-input v-model="queryParams.itemName" clearable placeholder="商品名称"></el-input>
+        <el-form-item class="col4" label="食材名称" prop="itemName">
+          <el-input v-model="queryParams.itemName" clearable placeholder="食材名称"></el-input>
         </el-form-item>
-        <el-form-item class="col4" label="商品编号" prop="itemCode">
-          <el-input v-model="queryParams.itemCode" clearable placeholder="商品编号"></el-input>
+        <el-form-item class="col4" label="食材编号" prop="itemCode">
+          <el-input v-model="queryParams.itemCode" clearable placeholder="食材编号"></el-input>
         </el-form-item>
         <el-form-item class="col4" label="规格名称" prop="skuName">
           <el-input v-model="queryParams.skuName" clearable placeholder="规格名称"></el-input>
@@ -46,10 +46,10 @@
               <div>{{ useWmsStore().warehouseMap.get(row.warehouseId)?.warehouseName }}</div>
             </template>
           </el-table-column>
-          <el-table-column label="商品信息" prop="warehouseIdAndItemId">
+          <el-table-column label="食材信息" prop="warehouseIdAndItemId">
             <template #default="{ row }">
               <div>{{ row.item.itemName }}</div>
-              <div v-if="row.item.itemCode">商品编号：{{ row.item.itemCode }}</div>
+              <div v-if="row.item.itemCode">食材编号：{{ row.item.itemCode }}</div>
             </template>
           </el-table-column>
           <el-table-column label="规格信息" :prop="skuId">
@@ -60,10 +60,10 @@
           </el-table-column>
         </template>
         <template v-else>
-          <el-table-column label="商品信息" prop="itemId">
+          <el-table-column label="食材信息" prop="itemId">
             <template #default="{ row }">
               <div>{{ row.item.itemName }}</div>
-              <div v-if="row.item.itemCode">商品编号：{{ row.item.itemCode }}</div>
+              <div v-if="row.item.itemCode">食材编号：{{ row.item.itemCode }}</div>
             </template>
           </el-table-column>
           <el-table-column label="规格信息" prop="skuId">

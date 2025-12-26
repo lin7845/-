@@ -2,11 +2,11 @@
   <el-drawer :model-value="show" title="选择库存" @close="handleCancelClick" :size="size" :close-on-click-modal="false"
              append-to-body>
     <el-form :inline="true" label-width="68px">
-      <el-form-item label="商品名称">
-        <el-input v-model="query.itemName" clearable placeholder="商品名称"></el-input>
+      <el-form-item label="食材名称">
+        <el-input v-model="query.itemName" clearable placeholder="食材名称"></el-input>
       </el-form-item>
-      <el-form-item label="商品编号">
-        <el-input class="w200" v-model="query.itemCode" clearable placeholder="商品编号"></el-input>
+      <el-form-item label="食材编号">
+        <el-input class="w200" v-model="query.itemCode" clearable placeholder="食材编号"></el-input>
       </el-form-item>
       <el-form-item label="规格名称">
         <el-input class="w200" v-model="query.skuName" clearable placeholder="规格名称"></el-input>
@@ -21,7 +21,7 @@
     <el-table :data="list" @selection-change="handleSelectionChange" border :row-key="getRowKey" empty-text="暂无库存"
               v-loading="loading" ref="inventorySelectFormRef" cell-class-name="my-cell" class="mt20">
       <el-table-column type="selection" width="55" :reserve-selection="true" :selectable="judgeSelectable"/>
-      <el-table-column label="商品信息" prop="itemId">
+      <el-table-column label="食材信息" prop="itemId">
         <template #default="{ row }">
           <div>{{ row.item.itemName }}</div>
           <div v-if="row.item.itemCode">编号：{{ row.item.itemCode }}</div>

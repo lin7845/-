@@ -158,60 +158,188 @@ getCookie();
 </script>
 
 <style lang='scss' scoped>
-.color-main {
-  color: #409EFF;
-}
-.font-extra-large {
-  font-size: 20px;
-}
+@import "@/assets/styles/variables.module.scss";
+
+// ==================== 登录页面容器 ====================
 .login {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100%;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  background-size: cover;
-}
-.title {
-  margin: 0px auto 30px auto;
-  text-align: center;
-  color: #333;
-  font-size: 24px;
-  font-weight: 600;
+  position: relative;
+  
+  // 背景装饰
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(24, 144, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(82, 196, 26, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
 }
 
+// ==================== 登录表单容器 ====================
 .login-form {
-  border-radius: 10px;
+  position: relative;
+  border-radius: 8px;
   background: #ffffff;
-  width: 400px;
-  padding: 40px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-  .el-input {
-    height: 40px;
-    input {
-      height: 40px;
+  width: 420px;
+  padding: 48px 40px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  z-index: 1;
+  
+  // 表单项间距
+  .el-form-item {
+    margin-bottom: 24px;
+    
+    &:last-child {
+      margin-bottom: 0;
     }
   }
+  
+  // 输入框样式
+  .el-input {
+    height: 40px;
+    
+    input {
+      height: 40px;
+      border: 1px solid #d9d9d9;
+      border-radius: 2px;
+      padding-left: 38px;
+      transition: all 0.3s;
+      
+      &:focus {
+        border-color: $primary-color;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+      }
+      
+      &:hover {
+        border-color: $primary-hover;
+      }
+      
+      &::placeholder {
+        color: rgba(0, 0, 0, 0.25);
+      }
+    }
+  }
+  
+  // 输入框图标
   .input-icon {
     height: 39px;
     width: 14px;
     margin-left: 0px;
+    color: rgba(0, 0, 0, 0.25);
+    transition: color 0.3s;
+  }
+  
+  .el-input:focus-within .input-icon {
+    color: $primary-color;
+  }
+  
+  // 按钮样式
+  .el-button {
+    border-radius: 2px;
+    font-weight: 400;
+    font-size: 14px;
+    height: 40px;
+    transition: all 0.3s;
+    
+    &--primary {
+      background: $primary-color;
+      border-color: $primary-color;
+      
+      &:hover {
+        background: $primary-hover;
+        border-color: $primary-hover;
+      }
+      
+      &:active {
+        background: $primary-active;
+        border-color: $primary-active;
+      }
+    }
+    
+    &--success {
+      background: #52c41a;
+      border-color: #52c41a;
+      
+      &:hover {
+        background: #73d13d;
+        border-color: #73d13d;
+      }
+    }
+  }
+  
+  // 复选框样式
+  .el-checkbox {
+    .el-checkbox__label {
+      color: rgba(0, 0, 0, 0.65);
+      font-size: 14px;
+    }
+    
+    .el-checkbox__input.is-checked .el-checkbox__inner {
+      background-color: $primary-color;
+      border-color: $primary-color;
+    }
+    
+    .el-checkbox__inner:hover {
+      border-color: $primary-color;
+    }
   }
 }
-.login-tip {
-  font-size: 13px;
+
+// ==================== 标题样式 ====================
+.title {
+  margin: 0px auto 32px auto;
   text-align: center;
-  color: #bfbfbf;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
+
+// ==================== 验证码样式 ====================
 .login-code {
   width: 33%;
   height: 40px;
   float: right;
+  
   img {
     cursor: pointer;
     vertical-align: middle;
+    border: 1px solid #d9d9d9;
+    border-radius: 2px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: border-color 0.3s;
+    
+    &:hover {
+      border-color: $primary-color;
+    }
   }
 }
+
+.login-code-img {
+  height: 40px;
+  padding-left: 12px;
+}
+
+// ==================== 提示信息样式 ====================
+.login-tip {
+  font-size: 13px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.45);
+  margin-top: 16px;
+}
+
+// ==================== 页脚样式 ====================
 .el-login-footer {
   height: 40px;
   line-height: 40px;
@@ -219,13 +347,41 @@ getCookie();
   bottom: 0;
   width: 100%;
   text-align: center;
-  color: #666;
-  font-family: Arial;
+  color: rgba(0, 0, 0, 0.45);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 12px;
-  letter-spacing: 1px;
+  background: #ffffff;
+  z-index: 10;
 }
-.login-code-img {
-  height: 40px;
-  padding-left: 12px;
+
+// ==================== 响应式设计 ====================
+@media (max-width: 768px) {
+  .login-form {
+    width: 90%;
+    padding: 32px 24px;
+  }
+  
+  .title {
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 576px) {
+  .login-form {
+    width: 95%;
+    padding: 24px 16px;
+  }
+  
+  .title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .el-button {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-bottom: 12px;
+  }
 }
 </style>

@@ -9,6 +9,15 @@ export function listInventoryHistory(query) {
   })
 }
 
+// 查询入库超期预警列表
+export function listInventoryWarning(query) {
+  return request({
+    url: '/wms/inventoryHistory/warning/list',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询库存记录详细
 export function getInventoryHistory(id) {
   return request({

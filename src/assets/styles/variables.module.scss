@@ -1,51 +1,107 @@
-// base color - 商务蓝色系
+// 商务蓝色系基础颜色变量
 $blue: #1890ff;
 $light-blue: #40a9ff;
 $dark-blue: #096dd9;
-$red: #f5222d;
-$pink: #eb2f96;
+
+// 其他颜色变量
+$red: #ff4d4f;
+$pink: #ffadd2;
 $green: #52c41a;
 $tiffany: #13c2c2;
 $yellow: #faad14;
-$panGreen: #52c41a;
 
-// 商务风格 - 专业蓝色系
-$base-menu-color: #a6adb4;
-$base-menu-color-active: #ffffff;
-$base-menu-background: #001529; // 深蓝色背景
-$base-logo-title-color: #ffffff;
+// Ant Design Pro 风格颜色系统
+$primary-color: #1890ff;
+$primary-hover: #40a9ff;
+$primary-active: #096dd9;
+$--color-primary: #1890ff;
 
-$base-menu-light-color: rgba(0, 0, 0, 0.7);
-$base-menu-light-background: #ffffff;
-$base-logo-light-title-color: #001529;
+// 文本颜色
+$text-color-primary: rgba(0, 0, 0, 0.85);
+$text-color-secondary: rgba(0, 0, 0, 0.65);
+$text-color-tertiary: rgba(0, 0, 0, 0.45);
+$text-color-disabled: rgba(0, 0, 0, 0.25);
 
-$base-sub-menu-background: #000c17; // 更深的蓝色子菜单
-$base-sub-menu-hover: #1890ff; // 蓝色悬停高亮
+// 背景颜色
+$bg-color-base: #f0f2f5;
+$bg-color-container: #ffffff;
+$bg-color-layout: #f0f2f5;
 
-$--color-primary: #1890ff; // 蓝色主色调
-$--color-success: #52c41a;
-$--color-warning: #faad14;
-$--color-danger: #f5222d;
-$--color-info: #909399;
+// 边框颜色
+$border-color-base: #d9d9d9;
+$border-color-split: #f0f0f0;
 
-$base-sidebar-width: 220px; // 稍微加宽侧边栏
+// 侧边栏宽度
+$base-sidebar-width: 210px;
 
-// the :export directive is the magic sauce for webpack
-// https://www.bluematador.com/blog/how-to-share-variables-between-js-and-sass
+// 菜单样式变量
+$base-menu-color: rgba(255, 255, 255, 0.65);
+$base-menu-background: #001529;
+$base-menu-active-color: #ffffff;
+$base-menu-color-active: #1890ff;
+$base-sub-menu-background: #000c17;
+
+// 侧边栏颜色
+$sider-bg: #001529;
+$sider-dark-bg: #001529;
+$sider-menu-bg: #001529;
+$sider-menu-dark-bg: #001529;
+$sider-menu-dark-selected-bg: #1890ff;
+$sider-menu-dark-selected-text: #ffffff;
+
+// 现代化表格样式变量
+$table-header-bg: #fafafa;
+$table-header-color: rgba(0, 0, 0, 0.85);
+$table-row-hover-bg: #fafafa;
+$table-border-color: #f0f0f0;
+
+// 搜索框样式变量
+$search-bg: #ffffff;
+$search-border: #d9d9d9;
+$search-focus-border: #1890ff;
+$search-focus-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+
+// 按钮样式变量
+$button-primary-bg: #1890ff;
+$button-primary-hover-bg: #40a9ff;
+$button-primary-active-bg: #096dd9;
+$button-shadow: 0 2px 0 rgba(0, 0, 0, 0.045);
+
+// 阴影
+$shadow-1: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+$shadow-2: 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+
+// 圆角
+$border-radius-base: 2px;
+$border-radius-sm: 2px;
+$border-radius-lg: 4px;
+
+// 导出CSS变量
 :export {
   menuColor: $base-menu-color;
-  menuLightColor: $base-menu-light-color;
-  menuColorActive: $base-menu-color-active;
   menuBackground: $base-menu-background;
-  menuLightBackground: $base-menu-light-background;
-  subMenuBackground: $base-sub-menu-background;
-  subMenuHover: $base-sub-menu-hover;
-  sideBarWidth: $base-sidebar-width;
-  logoTitleColor: $base-logo-title-color;
-  logoLightTitleColor: $base-logo-light-title-color;
-  primaryColor: $--color-primary;
-  successColor: $--color-success;
-  dangerColor: $--color-danger;
-  infoColor: $--color-info;
-  warningColor: $--color-warning;
+  menuActiveText: #ffffff;
+  menuHover: #1890ff;
+  subMenuHover: #1890ff;
+  subMenuBg: $base-sub-menu-background;
+  menuBg: $base-menu-background;
+  primaryColor: $primary-color;
+  primaryHover: $primary-hover;
+  textPrimary: $text-color-primary;
+  textSecondary: $text-color-secondary;
+  textTertiary: $text-color-tertiary;
+  bgBase: $bg-color-base;
+  bgContainer: $bg-color-container;
+  borderColor: $border-color-base;
+  siderBg: $sider-bg;
+  siderMenuBg: $sider-menu-bg;
+  siderMenuSelectedBg: $sider-menu-dark-selected-bg;
+  siderMenuSelectedText: $sider-menu-dark-selected-text;
+  tableHeaderBg: $table-header-bg;
+  tableHeaderColor: $table-header-color;
+  tableRowHoverBg: $table-row-hover-bg;
+  tableBorderColor: $table-border-color;
+  borderRadiusBase: $border-radius-base;
+  buttonPrimaryBg: $button-primary-bg;
+  buttonPrimaryHoverBg: $button-primary-hover-bg;
 }

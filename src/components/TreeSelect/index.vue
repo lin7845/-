@@ -150,7 +150,7 @@ ul li .el-tree .el-tree-node__content {
 :deep(.el-tree-node__content:active),
 :deep(.is-current > div:first-child),
 :deep(.el-tree-node__content:focus) {
-  background-color: mix(#fff, $--color-primary, 90%);
+  background-color: rgba(24, 144, 255, 0.1);
   color: $--color-primary;
 }
 </style>

@@ -72,7 +72,7 @@
           </el-row>
         </el-form>
       </el-card>
-      <el-card header="商品明细" class="mt10">
+      <el-card header="食材明细" class="mt10">
         <div class="receipt-order-content">
           <div class="flex-space-between mb8">
             <el-popover
@@ -84,12 +84,12 @@
               content="请先选择仓库！"
             >
               <template #reference>
-                <el-button type="primary" plain="plain" size="default" @click="showAddItem" icon="Plus" :disabled="!form.warehouseId">添加商品</el-button>
+                <el-button type="primary" plain="plain" size="default" @click="showAddItem" icon="Plus" :disabled="!form.warehouseId">添加食材</el-button>
               </template>
             </el-popover>
           </div>
-          <el-table :data="form.details" border empty-text="暂无商品明细">
-            <el-table-column label="商品信息" prop="itemSku.itemName">
+          <el-table :data="form.details" border empty-text="暂无食材明细">
+            <el-table-column label="食材信息" prop="itemSku.itemName">
               <template #default="{ row }">
                 <div>{{ row.item.itemName + (row.item.itemCode ? ('(' + row.item.itemCode + ')') : '') }}</div>
                 <div v-if="row.item.itemBrand">品牌：{{ useWmsStore().itemBrandMap.get(row.item.itemBrand).brandName }}</div>
@@ -99,6 +99,27 @@
               <template #default="{ row }">
                 <div>{{ row.itemSku.skuName }}</div>
                 <div v-if="row.itemSku.barcode">条码：{{row.itemSku.barcode}}</div>
+              </template>
+            </el-table-column>
+            <el-table-column label="生产日期" width="220">
+              <template #default="scope">
+                <el-date-picker
+                  v-model="scope.row.productionDate"
+                  type="datetime"
+                  value-format="YYYY-MM-DD HH:mm:ss"
+                  format="YYYY-MM-DD HH:mm:ss"
+                  placeholder="选择生产日期"
+                />
+              </template>
+            </el-table-column>
+            <el-table-column label="保质期天数" width="160">
+              <template #default="scope">
+                <el-input-number
+                  v-model="scope.row.shelfLifeDays"
+                  :min="0"
+                  :precision="0"
+                  placeholder="天数"
+                />
               </template>
             </el-table-column>
             <el-table-column label="数量" prop="quantity" width="180">
@@ -234,7 +255,9 @@ const handleOkClick = (item) => {
           item: it.item,
           amount: undefined,
           quantity: it.quantity,
-          warehouseId: form.value.warehouseId
+          warehouseId: form.value.warehouseId,
+          productionDate: undefined,
+          shelfLifeDays: it.itemSku?.shelfLifeDays
         }
       )
     }
@@ -260,6 +283,8 @@ const getParamsBeforeSave = (orderStatus) => {
         amount: it.amount,
         quantity: it.quantity,
         warehouseId: form.value.warehouseId,
+        productionDate: it.productionDate,
+        shelfLifeDays: it.shelfLifeDays,
       }
     })
   }

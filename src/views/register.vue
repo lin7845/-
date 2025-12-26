@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="register">
     <el-form ref="registerRef" :model="registerForm" :rules="registerRules" class="register-form">
       <h3 class="title">餐饮食材库存预警系统</h3>
@@ -156,46 +156,85 @@ getCode();
   justify-content: center;
   align-items: center;
   height: 100%;
-  background-image: url("../assets/images/login-background.jpg");
-  background-size: cover;
+  background: #f0f2f5;
 }
+
 .title {
   margin: 0px auto 30px auto;
   text-align: center;
-  color: #707070;
+  color: #262626;
+  font-size: 24px;
+  font-weight: 600;
 }
 
 .register-form {
-  border-radius: 6px;
+  border-radius: 8px;
   background: #ffffff;
   width: 400px;
-  padding: 25px 25px 5px 25px;
+  padding: 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  
   .el-input {
     height: 40px;
+    
     input {
       height: 40px;
+      border: 1px solid #d9d9d9;
+      border-radius: 2px;
+      
+      &:focus {
+        border-color: #1890ff;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+      }
     }
   }
+  
   .input-icon {
     height: 39px;
     width: 14px;
     margin-left: 0px;
+    color: #8c8c8c;
+  }
+  
+  .el-button {
+    border-radius: 2px;
+    font-weight: 400;
+    
+    &--primary {
+      background: #1890ff;
+      border-color: #1890ff;
+      
+      &:hover {
+        background: #40a9ff;
+        border-color: #40a9ff;
+      }
+    }
   }
 }
+
 .register-tip {
   font-size: 13px;
   text-align: center;
-  color: #bfbfbf;
+  color: #8c8c8c;
 }
+
 .register-code {
   width: 33%;
   height: 40px;
   float: right;
+  
   img {
     cursor: pointer;
     vertical-align: middle;
+    border: 1px solid #d9d9d9;
+    border-radius: 2px;
+    
+    &:hover {
+      border-color: #1890ff;
+    }
   }
 }
+
 .el-register-footer {
   height: 40px;
   line-height: 40px;
@@ -203,13 +242,25 @@ getCode();
   bottom: 0;
   width: 100%;
   text-align: center;
-  color: #fff;
-  font-family: Arial;
+  color: #8c8c8c;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 12px;
-  letter-spacing: 1px;
+  background: #ffffff;
 }
+
 .register-code-img {
   height: 40px;
   padding-left: 12px;
+}
+
+.link-type {
+  color: #1890ff;
+  text-decoration: none;
+  font-size: 14px;
+  
+  &:hover {
+    color: #40a9ff;
+    text-decoration: underline;
+  }
 }
 </style>

@@ -1,0 +1,85 @@
+// 全局样式 - Ant Design Pro 风格
+
+// 字体系统
+$font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+$font-size-base: 14px;
+$font-size-lg: 16px;
+$font-size-sm: 12px;
+$line-height-base: 1.5715;
+
+// 颜色系统 - Ant Design 标准
+$primary-color: #1890ff;
+$primary-hover: #40a9ff;
+$primary-active: #096dd9;
+
+$success-color: #52c41a;
+$warning-color: #faad14;
+$error-color: #ff4d4f;
+$info-color: #1890ff;
+
+// 文本颜色
+$text-color-primary: rgba(0, 0, 0, 0.85);
+$text-color-secondary: rgba(0, 0, 0, 0.65);
+$text-color-tertiary: rgba(0, 0, 0, 0.45);
+$text-color-disabled: rgba(0, 0, 0, 0.25);
+
+// 背景颜色
+$bg-color-base: #f0f2f5;
+$bg-color-container: #ffffff;
+$bg-color-layout: #f0f2f5;
+
+// 边框颜色
+$border-color-base: #d9d9d9;
+$border-color-split: #f0f0f0;
+
+// 侧边栏颜色
+$sider-bg: #001529;
+$sider-dark-bg: #001529;
+$sider-menu-bg: #001529;
+$sider-menu-dark-bg: #001529;
+$sider-menu-dark-selected-bg: #1890ff;
+$sider-menu-dark-selected-text: #ffffff;
+
+// 阴影
+$shadow-1: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+$shadow-2: 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+$shadow-3: 0 6px 16px -8px rgba(0, 0, 0, 0.08), 0 9px 28px 0 rgba(0, 0, 0, 0.05), 0 12px 48px 16px rgba(0, 0, 0, 0.03);
+
+// 圆角
+$border-radius-base: 2px;
+$border-radius-sm: 2px;
+$border-radius-lg: 4px;
+
+// 表格样式
+$table-header-bg: #fafafa;
+$table-header-color: rgba(0, 0, 0, 0.85);
+$table-row-hover-bg: #fafafa;
+$table-border-color: #f0f0f0;
+
+// 按钮样式
+$button-primary-bg: #1890ff;
+$button-primary-hover-bg: #40a9ff;
+$button-primary-active-bg: #096dd9;
+
+// 导出变量供JS使用
+:export {
+  fontFamily: $font-family;
+  fontSizeBase: $font-size-base;
+  primaryColor: $primary-color;
+  primaryHover: $primary-hover;
+  textPrimary: $text-color-primary;
+  textSecondary: $text-color-secondary;
+  textTertiary: $text-color-tertiary;
+  bgBase: $bg-color-base;
+  bgContainer: $bg-color-container;
+  borderColor: $border-color-base;
+  siderBg: $sider-bg;
+  siderMenuBg: $sider-menu-bg;
+  siderMenuSelectedBg: $sider-menu-dark-selected-bg;
+  siderMenuSelectedText: $sider-menu-dark-selected-text;
+  tableHeaderBg: $table-header-bg;
+  tableHeaderColor: $table-header-color;
+  tableRowHoverBg: $table-row-hover-bg;
+  tableBorderColor: $table-border-color;
+  borderRadiusBase: $border-radius-base;
+}

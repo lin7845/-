@@ -25,6 +25,7 @@ const tagsViewStore = useTagsViewStore()
   width: 100%;
   position: relative;
   overflow: hidden;
+  background: #f5f5f5;
 }
 
 .fixed-header + .app-main {
@@ -51,7 +52,7 @@ const tagsViewStore = useTagsViewStore()
   }
 }
 
-// 优化滚动条样式
+// Ant Design Pro 风格滚动条样式
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -63,12 +64,65 @@ const tagsViewStore = useTagsViewStore()
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #c1c1c1;
+  background-color: rgba(0, 0, 0, 0.2);
   border-radius: 4px;
-  transition: background-color .3s;
+  transition: background-color 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.35);
+  }
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background-color: #a8a8a8;
+// Ant Design Pro 风格过渡动画
+.fade-transform-leave-active,
+.fade-transform-enter-active {
+  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.fade-transform-enter {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.fade-transform-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+// Ant Design Pro 风格页面内容容器
+.page-container {
+  padding: 24px;
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px -2px rgba(0, 0, 0, 0.16), 0 3px 6px 0 rgba(0, 0, 0, 0.12), 0 5px 12px 4px rgba(0, 0, 0, 0.09);
+  margin-bottom: 16px;
+  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  
+  &:hover {
+    box-shadow: 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+  }
+}
+
+// Ant Design Pro 风格页面标题
+.page-header {
+  padding: 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 16px;
+  
+  .page-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.85);
+    line-height: 28px;
+    margin: 0;
+  }
+  
+  .page-description {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.45);
+    line-height: 22px;
+    margin-top: 8px;
+  }
 }
 </style>

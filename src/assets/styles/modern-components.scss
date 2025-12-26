@@ -1,0 +1,284 @@
+// Ant Design Pro 风格组件样式
+
+/* ==================== 表格样式 ==================== */
+.el-table {
+  border: 1px solid #f0f0f0;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.el-table__header-wrapper {
+  background: #fafafa;
+}
+
+.el-table th.el-table__cell {
+  background: #fafafa !important;
+  color: #262626 !important;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 16px 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.el-table tr {
+  transition: background-color 0.3s;
+  
+  &:hover > td {
+    background-color: #fafafa !important;
+  }
+}
+
+.el-table td.el-table__cell {
+  padding: 16px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td {
+  background-color: #fafafa;
+}
+
+.el-table__body tr.current-row > td {
+  background-color: #e6f7ff !important;
+}
+
+.el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+  background-color: #fafafa !important;
+}
+
+/* 表格分页器样式 */
+.el-pagination {
+  padding: 20px 0;
+  
+  .el-pager li {
+    border-radius: 2px;
+    margin: 0 4px;
+    font-weight: 400;
+    transition: all 0.3s;
+    
+    &:hover {
+      color: #1890ff;
+    }
+    
+    &.active {
+      background: #1890ff;
+      color: #ffffff;
+    }
+  }
+  
+  .btn-prev,
+  .btn-next {
+    border-radius: 2px;
+    transition: all 0.3s;
+    
+    &:hover {
+      color: #1890ff;
+    }
+  }
+}
+
+/* ==================== 输入框样式 ==================== */
+.el-input__wrapper {
+  border-radius: 2px;
+  transition: all 0.3s;
+  background-color: #ffffff;
+  
+  &:hover {
+    border-color: #40a9ff;
+  }
+  
+  &.is-focus {
+    border-color: #1890ff;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+  }
+}
+
+.el-input__inner {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.85);
+  
+  &::placeholder {
+    color: rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* ==================== 按钮样式 ==================== */
+.el-button--primary {
+  background: #1890ff;
+  border-color: #1890ff;
+  border-radius: 2px;
+  padding: 8px 16px;
+  font-weight: 400;
+  font-size: 14px;
+  transition: all 0.3s;
+  
+  &:hover {
+    background: #40a9ff;
+    border-color: #40a9ff;
+  }
+  
+  &:active {
+    background: #096dd9;
+    border-color: #096dd9;
+  }
+}
+
+.el-button--default {
+  border-radius: 2px;
+  padding: 8px 16px;
+  font-weight: 400;
+  font-size: 14px;
+  border: 1px solid #d9d9d9;
+  transition: all 0.3s;
+  
+  &:hover {
+    border-color: #40a9ff;
+    color: #40a9ff;
+  }
+}
+
+/* ==================== 侧边栏样式 ==================== */
+.sidebar-container {
+  background: #001529;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+  transition: width 0.3s;
+}
+
+.el-menu {
+  border-right: none !important;
+  background: transparent !important;
+}
+
+/* ==================== 表单控件样式 ==================== */
+.el-select,
+.el-date-editor,
+.el-cascader {
+  .el-input__wrapper {
+    border-radius: 2px;
+    transition: all 0.3s;
+    
+    &:hover {
+      border-color: #40a9ff;
+    }
+    
+    &.is-focus {
+      border-color: #1890ff;
+      box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+    }
+  }
+}
+
+.el-select-dropdown {
+  border-radius: 2px;
+  box-shadow: 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 6px 16px 0 rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f0;
+  
+  .el-select-dropdown__item {
+    transition: all 0.3s;
+    
+    &:hover {
+      background-color: #f5f5f5;
+    }
+    
+    &.selected {
+      background-color: #e6f7ff;
+      color: #1890ff;
+      font-weight: 400;
+    }
+  }
+}
+
+/* ==================== 对话框样式 ==================== */
+.el-dialog {
+  border-radius: 2px;
+  box-shadow: 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 6px 16px 0 rgba(0, 0, 0, 0.08);
+  
+  .el-dialog__header {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 16px 24px;
+    
+    .el-dialog__title {
+      color: rgba(0, 0, 0, 0.85);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+    }
+    
+    .el-dialog__headerbtn {
+      .el-dialog__close {
+        color: rgba(0, 0, 0, 0.45);
+        font-size: 16px;
+        
+        &:hover {
+          color: rgba(0, 0, 0, 0.85);
+        }
+      }
+    }
+  }
+  
+  .el-dialog__body {
+    padding: 24px;
+  }
+  
+  .el-dialog__footer {
+    padding: 10px 16px;
+    border-top: 1px solid #f0f0f0;
+  }
+}
+
+/* ==================== 标签页样式 ==================== */
+.el-tabs {
+  .el-tabs__header {
+    margin: 0 0 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  
+  .el-tabs__nav-wrap::after {
+    display: none;
+  }
+  
+  .el-tabs__item {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.65);
+    padding: 12px 16px;
+    height: 40px;
+    line-height: 40px;
+    transition: all 0.3s;
+    
+    &:hover {
+      color: #40a9ff;
+    }
+    
+    &.is-active {
+      color: #1890ff;
+      font-weight: 400;
+    }
+  }
+  
+  .el-tabs__active-bar {
+    background: #1890ff;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+  }
+}
+
+/* ==================== 响应式优化 ==================== */
+@media (max-width: 768px) {
+  .el-table {
+    font-size: 12px;
+    
+    th, td {
+      padding: 12px 8px;
+    }
+  }
+  
+  .el-button {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  
+  .el-input__wrapper {
+    font-size: 13px;
+  }
+}
